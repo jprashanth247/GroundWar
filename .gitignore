@@ -1,0 +1,13 @@
+node_modules/
+.expo/
+.expo-shared/
+dist/
+build/
+coverage/
+*.log
+.env
+.env.local
+firebase-debug.log
+firestore-debug.log
+functions/lib/
+functions/node_modules/

@@ -1,0 +1,38 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "zones",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "monthKey", "order": "ASCENDING" },
+        { "fieldPath": "lastRunAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "wars",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "participantUIDs", "arrayConfig": "CONTAINS" },
+        { "fieldPath": "endTime", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "wars",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "participantUIDs", "arrayConfig": "CONTAINS" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "entries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "territoryKm2", "order": "DESCENDING" },
+        { "fieldPath": "warsWon", "order": "DESCENDING" },
+        { "fieldPath": "totalKmRun", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

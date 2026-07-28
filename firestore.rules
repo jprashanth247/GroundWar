@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if owns(uid);
+    }
+
+    match /runs/{runId} {
+      allow create: if owns(request.resource.data.runnerUID);
+      allow read: if owns(resource.data.runnerUID);
+      allow update, delete: if false;
+    }
+
+    match /zones/{zoneId} {
+      allow read: if signedIn();
+      allow create, update, delete: if false;
+    }
+
+    match /wars/{warId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.participantUIDs;
+      allow create, update, delete: if false;
+    }
+
+    match /leaderboard/{monthKey}/entries/{uid} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /clans/{clanId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == request.resource.data.ownerUID;
+      allow update: if signedIn() && request.auth.uid in resource.data.memberUIDs;
+    }
+
+    match /history/{monthKey}/{document=**} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}
